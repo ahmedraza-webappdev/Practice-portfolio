@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M shaheer Raza</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0d0d0f;
+      --card:rgba(255,255,255,0.06);
+      --glass-border:rgba(255,255,255,0.08);
+      --neon:#00FF88;
+      --aqua:#00BCD4;
+      --muted:#bfc7c9;
+      --text:#e0e0e0;
+      --shadow:0 10px 30px rgba(0,0,0,0.6);
+      --glass-blur:8px;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:radial-gradient(1200px 600px at 10% 10%, rgba(0,188,212,0.06), transparent), radial-gradient(900px 400px at 90% 90%, rgba(0,255,136,0.04), transparent), var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;}
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:36px 20px;position:relative;z-index:2}
+
+    /* Canvas Background */
+    #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.9;}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 32px;position:sticky;top:0;background:rgba(10,10,15,0.6);backdrop-filter:blur(8px);border-bottom:1px solid var(--glass-border);flex-wrap:wrap;z-index:100;}
+    .brand{display:flex;align-items:center;gap:14px;}
+    .logo{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--aqua));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021;font-size:18px;box-shadow:0 0 12px var(--neon);font-family:Poppins;}
+    .brand h1{font-family:Poppins;margin:0;font-size:20px;color:#fff;}
+    .brand p{font-size:13px;color:var(--muted);margin:0;}
+    nav{display:flex;align-items:center;gap:22px;}
+    nav a{text-decoration:none;color:var(--muted);font-weight:500;transition:color 0.2s;}
+    nav a:hover{color:var(--neon);}
+    nav .cta{padding:8px 16px;border-radius:10px;background:linear-gradient(90deg,var(--neon),var(--aqua));color:#021;font-weight:600;box-shadow:0 0 10px rgba(0,255,200,0.3);}
+
+    /* Hero */
+    .hero{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;padding:40px 0;}
+    .hero-left{flex:1 1 500px;min-width:280px; margin-top: 80px;}
+    .hero-left h2{font-family:Poppins;font-size:34px;margin:0 0 10px;line-height:1.02;}
+    .hero-left p.lead{color:var(--muted);margin:0 0 22px;}
+    .skill-tags{display:flex;gap:10px;flex-wrap:wrap;}
+    .tag{padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.02));border:1px solid var(--glass-border);font-size:13px;}
+    .btn{text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:700;display:inline-block;}
+    .neon-outline{position:relative;}
+    .neon-outline:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 18px rgba(0,255,136,0.12),0 0 48px rgba(0,188,212,0.06);opacity:0;transition:opacity .25s;}
+    .neon-outline:hover:after{opacity:1;}
+
+    /* Hero Card */
+    .hero-card{flex:0 1 320px;background:var(--card);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));padding:24px;border-radius:20px;box-shadow:0 0 20px rgba(0,255,200,0.1);text-align:center;}
+    .profile-pic{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid var(--glass-border);box-shadow:0 0 15px rgba(0,255,136,0.3),0 0 30px rgba(0,188,212,0.2);transition:transform 0.3s ease,box-shadow 0.3s ease;}
+    .profile-pic:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(0,255,136,0.5),0 0 40px rgba(0,188,212,0.3);}
+
+    /* Stats */
+    .stats{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;}
+    .stat{flex:1 1 100px;min-width:90px;text-align:center;padding:10px 0;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);box-shadow:0 0 8px rgba(0,255,200,0.1);}
+    .stat h3{margin:0;font-size:22px;color:var(--neon);}
+    .stat p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.3;}
+
+    /* Projects */
+    .projects{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+    .project{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);position:relative;overflow:hidden;transition:transform .35s ease, box-shadow .35s ease;}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.6);}
+    .project h4{margin:0 0 8px;font-family:Poppins;}
+    .project p{margin:0;color:var(--muted);font-size:13px;}
+    .project .meta{display:flex;gap:8px;margin-top:12px;color:var(--muted);font-size:13px;}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:26px;margin-top:40px;}
+    form{padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted);}
+    input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);resize:vertical;}
+    button.btn{margin-top:12px;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--neon),var(--aqua));color:#021;box-shadow:0 10px 30px rgba(0,255,136,0.08);}
+
+    footer{margin-top:60px;padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);}
+
+    /* Animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1);}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* Responsive */
+    @media (max-width:920px){.hero{flex-direction:column;}.contact{grid-template-columns:1fr;}}
+    @media (max-width:768px){
+      header{flex-direction:column;align-items:center;padding:16px 20px;text-align:center;}
+      .brand{flex-direction:column;gap:6px;}
+      nav{margin-top:14px;flex-wrap:wrap;justify-content:center;gap:14px;}
+      nav .cta{display:block;width:100%;max-width:200px;}
+      .hero-left{text-align:center;}
+    }
+    @media (max-width:600px){
+      .stat{flex:0 1 45%;min-width:140px;}
+      .stat h3{font-size:20px;}
+      .stat p{font-size:12px;}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ES</div>
+        <div>
+          <h1>M shaheer Raza</h1>
+          <p>Environmental Management • Green‑Tech</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#projects">View Work</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-left">
+          <h2 class="reveal">M shaheer Raza — <span style="color:var(--neon)">Environmental Management Specialist</span></h2>
+          <p class="lead reveal">Sustainability · Pollution Control · Environmental Health</p>
+
+          <div class="skill-tags reveal">
+            <div class="tag">Environmental Management System</div>
+            <div class="tag">EIA</div>
+            <div class="tag">Aquatic Pollution</div>
+            <div class="tag">Solid Waste</div>
+          </div>
+
+          <div style="margin-top:18px" class="reveal">
+            <a class="btn neon-outline" href="#contact">Get in touch</a>
+            <a class="btn" href="#projects" style="margin-left:10px;background:transparent;border:1px solid var(--glass-border);color:var(--muted)">Explore projects</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <img src="shaheer raza profile pic.jpg" alt="Profile Picture" class="profile-pic" />
+          <h3 style="margin:12px 0 8px;font-family:Poppins">Quick Profile</h3>
+          <p style="margin:0 0 12px;color:var(--muted)">Environmental professional experienced in industrial pollution control, EIA, occupational health and aquatic systems.</p>
+          <div class="stats" style="justify-content: center;">
+            <div class="stat">
+              <h3>8+</h3>
+              <p>Years experience</p>
+            </div>
+            <div class="stat">
+              <h3>30+</h3>
+              <p>Projects</p>
+            </div>
+            <div class="stat">
+              <h3>5</h3>
+              <p>Publications</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" style="margin-top:8px">
+        <h3 style="font-family:Poppins;margin-bottom:12px">Selected Projects</h3>
+        <div class="projects">
+          <article class="project reveal">
+            <h4>Industrial Pollution Control Model</h4>
+            <p>Design and simulation of industrial effluent control covering scrubbers and treatment units. Includes compliance dashboards.</p>
+            <div class="meta">EIA · Simulation · Policy</div>
+          </article>
+          <article class="project reveal">
+            <h4>Aquatic Pollution Monitoring</h4>
+            <p>Field sampling, water quality analysis, GIS mapping of contamination hotspots and remediation plan.</p>
+            <div class="meta">Sampling · GIS · Lab</div>
+          </article>
+          <article class="project reveal">
+            <h4>Solid Waste Management Plan</h4>
+            <p>Integrated solid waste management plan for municipal zone with collection routing and composting strategy.</p>
+            <div class="meta">Design · Operations</div>
+          </article>
+          <article class="project reveal">
+            <h4>Occupational Health Program</h4>
+            <p>Workplace health and hygiene program including risk assessment and training for industrial staff.</p>
+            <div class="meta">Training · OHS</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <h3 style="font-family:Poppins;margin-top:28px">Contact</h3>
+        <div class="contact">
+          <form id="contactForm" class="reveal">
+            <label for="name">Name</label>
+            <input id="name" placeholder="Your name" required>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="How can I help?" required></textarea>
+            <button class="btn" type="submit">Send Message</button>
+            <p id="formMsg" style="margin-top:10px;color:var(--muted);font-size:13px"></p>
+          </form>
+
+          <aside class="hero-card reveal">
+            <h4 style="margin-top:0">Contact Info</h4>
+            <p style="color:var(--muted)">Replace these placeholders with your email, phone and social links.</p>
+            <div style="margin-top:12px">
+              <p style="margin:6px 0"><strong>Email:</strong> your.email@example.com</p>
+              <p style="margin:6px 0"><strong>LinkedIn:</strong> /in/your-link</p>
+              <p style="margin:6px 0"><strong>Location:</strong> City, Country</p>
+            </div>
+            <div style="margin-top:16px; display:flex;gap:10px;">
+              <a aria-label="linkedin" href="#" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);text-decoration:none">LinkedIn</a>
+              <a aria-label="github" href="#" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);text-decoration:none">GitHub</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> M shaheer Raza • Portfolio Profile
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Particle background
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let W,H,particles=[];
+    function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+    window.addEventListener('resize',resize);resize();
+
+    function initParticles(n=80){particles=[];for(let i=0;i<n;i++){particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.6,r:1+Math.random()*2,alpha:0.05+Math.random()*0.25})}}
+    initParticles();
+    function draw(){ctx.clearRect(0,0,W,H);for(let p of particles){ctx.beginPath();ctx.fillStyle=`rgba(0,255,136,${p.alpha})`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}requestAnimationFrame(draw)}
+    draw();
+
+    // Reveal animation
+    const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:0.12}});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // Contact form demo
+    const form=document.getElementById('contactForm');
+    const formMsg=document.getElementById('formMsg');
+    form.addEventListener('submit', e=>{e.preventDefault();formMsg.textContent='Message sent (demo) — replace with your backend or mailto link.';form.reset();setTimeout(()=>form
+  )})
+</script>
+
+</body>
+</html>
+  
